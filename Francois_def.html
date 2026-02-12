@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE BLUEPRINT - MÉTHODOLOGIE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Inter:wght@300;400;600;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        :root {
+            /* Palette Black Edition */
+            --bg-base: #050505;
+            --bg-surface: #111111;
+            --bg-elevated: #1a1a1a;
+            --bg-card: #222222;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-gold: #d4af37;
+            --accent-red: #e63946;
+            --accent-blue: #1d4ed8;
+            --border-dim: #333333;
+            
+            /* Complément de variables pour la compatibilité du Chapitre 13 & 6 */
+            --venoge-gold: #d4af37;
+            --venoge-navy: #0f172a;
+            --pitch-green: #10b981;
+            --alert-red: #ef4444;
+            --onyx: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Conteneur fluide Web-First */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: var(--bg-surface);
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 80px 60px;
+            border-bottom: 1px solid var(--border-dim);
+            position: relative;
+        }
+
+        /* --- TYPOGRAPHIE --- */
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .chapter-number {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h1.chapter-title {
+            font-size: 4rem;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        h1.chapter-title span {
+            color: var(--accent-gold);
+        }
+
+        h2.section-title {
+            font-size: 2rem;
+            color: var(--text-primary);
+            border-left: 6px solid var(--accent-gold);
+            padding-left: 15px;
+            margin: 50px 0 25px 0;
+        }
+
+        h3.block-title {
+            font-size: 1.2rem;
+            color: var(--accent-red);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* --- COMPOSANTS GRAPHIQUES --- */
+        
+        /* Grilles intelligentes */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+        /* Cartes d'information */
+        .card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-dim);
+            border-radius: 8px;
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-dim);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-tag {
+            background: var(--accent-gold);
+            color: var(--bg-base);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            border-radius: 3px;
+        }
+
+        /* Listes stylisées */
+        ul.custom-list {
+            list-style: none;
+        }
+        ul.custom-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+        ul.custom-list li::before {
+            content: '►';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+        }
+        ul.clean-list {
+            list-style: none;
+        }
+        ul.clean-list li {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* Tableaux Haute Qualité */
+        .table-container {
+            overflow-x: auto;
+            margin: 40px 0;
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            border: 1px solid var(--border-dim);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            background: #1e1e1e;
+            color: var(--accent-gold);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            padding: 20px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+        td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-dim);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.02); color: var(--text-primary); }
+
+        /* Citations */
+        .quote-block {
+            background: linear-gradient(90deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+            border-left: 8px solid var(--accent-red);
+            padding: 40px;
+            font-size: 1.5rem;
+            font-family: 'Oswald', sans-serif;
+            color: var(--text-primary);
+            margin: 40px 0;
+            font-style: italic;
+        }
+
+        /* Couverture */
+        .cover {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: radial-gradient(circle at center, var(--bg-surface) 0%, var(--bg-base) 100%);
+            border-bottom: 5px solid var(--accent-gold);
+            text-align: center;
+        }
+        .cover-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 8rem;
+            line-height: 0.9;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            color: var(--text-primary);
+        }
+        .cover-subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            letter-spacing: 10px;
+            text-transform: uppercase;
+        }
+        .cover-meta {
+            margin-top: 80px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid var(--border-dim);
+            padding-top: 40px;
+            color: var(--text-secondary);
+        }
+
+        /* Checklists Scoring */
+        .scout-box {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+        .scout-box input[type="checkbox"] {
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-gold);
+        }
+
+        .footer-strip {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            body { background: white; color: black; font-size: 10pt; }
+            .container { box-shadow: none; max-width: 100%; }
+            section { padding: 40px; page-break-after: always; border: none; }
+            h1.chapter-title { color: black; font-size: 3rem; }
+            h2.section-title { color: black; border-left-color: black; }
+            .chapter-number { color: black; }
+            p, td, ul.custom-list li { color: #333; }
+            .card { border: 1px solid #ccc; background: white; }
+            th { background: #eee; color: black; border-bottom: 2px solid black; }
+            .cover { background: white; border-bottom: 5px solid black; color: black; }
+            .cover-title { color: black; text-shadow: none; }
+            .cover-subtitle, ul.custom-list li::before { color: black; }
+            .card-tag { background: black; color: white; }
+            .quote-block { background: #f9f9f9; border-left-color: black; color: black; }
+            * { -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <section class="cover">
+        <div style="font-family: 'Inter'; font-weight: 800; letter-spacing: 5px; color: var(--text-secondary); margin-bottom: 40px;">THAKHI - PROFESSIONAL FOOTBALL PATHWAYS</div>
+        <h1 class="cover-title">THE<br><span style="color: var(--accent-gold);">BLUEPRINT</span></h1>
+        <div class="cover-subtitle">MÉTHODOLOGIE • 2026</div>
+        
+        <div class="cover-meta">
+            <div style="text-align: left;">
+                <strong style="color: var(--text-primary); font-size: 1.2rem;">L'ENCYCLOPÉDIE TOTALE</strong><br>
+                Compilation exhaustive :<br>
+                Bielsa, Seirul·lo, FC Barcelona , DAMM , THAKHI , Cometti.
+            </div>
+            <div style="text-align: right;">
+                <strong style="color: var(--accent-gold); font-size: 1.2rem;">VERSION 17.0 (FINAL CUT)</strong><br>
+                Créateur <br>
+                DANIEL DO CARMO
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">INDEX</span>
+        <h1 class="chapter-title">SOMMAIRE <span>GÉNÉRAL</span></h1>
+        
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="block-title">PARTIE I : L'IDENTITÉ & LE MODÈLE</h3>
+                <ul class="custom-list">
+                    <li><strong>01. LE MANIFESTE :</strong> Approche Holistique & Piliers FCB.</li>
+                    <li><strong>02. LE MODÈLE DE JEU :</strong> Les 4 Phases & Transition Artificielle.</li>
+                    <li><strong>03. PROFILS DE POSTE :</strong> Rôles tactiques (CIDARF).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 class="block-title">PARTIE II : L'ENCYCLOPÉDIE TECHNIQUE</h3>
+                <ul class="custom-list">
+                    <li><strong>04. LA TECHNIQUE OFFENSIVE :</strong> Passe, Contrôle, Conduite, Tir (FCB)).</li>
+                    <li><strong>05. LA TECHNIQUE DÉFENSIVE :</strong> Tacle, Interception, Cadrage.</li>
+                    <li><strong>06. MICRO-HABITUDES :</strong> Les détails invisibles (FCB).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 class="block-title">PARTIE III : LA MÉTHODOLOGIE</h3>
+                <ul class="clean-list">
+                    <li><strong>07. PÉRIODISATION :</strong> Le Microcycle Structuré (Roca).</li>
+                    <li><strong>08. PÉDAGOGIE :</strong> Conduite du Staff sur le terrain (FCB).</li>
+                    <li><strong>09. INGÉNIERIE :</strong> Création de Tâches & Règles de Provocation.</li>
+                    <li><strong>10. PHYSIQUE :</strong> Force par Contraste & Prévention (Cometti).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 class="block-title">PARTIE IV : COMPÉTITION & OPÉRATIONS</h3>
+                <ul class="clean-list">
+                    <li><strong>11. SCOUTING :</strong> Analyse Adversaire (THAKHI) & Protocole Match.</li>
+                    <li><strong>12. HUMAIN :</strong> Gestion d'Effectif, Conflits & Parents.</li>
+                    <li><strong>13. CALENDRIER 2026 :</strong> Planification Opérationnelle Printemps.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 01</span>
+        <h1 class="chapter-title">LE <span>MANIFESTE</span></h1>
+
+        <div class="quote-block">
+            "Le succès est une exception. Ce qui compte, c'est la noblesse des ressources utilisées pour tenter de gagner." — Marcelo Bielsa
+        </div>
+
+        <h2 class="section-title">1. L'APPROCHE HOLISTIQUE (F. SEIRUL·LO)</h2>
+        <p>Nous rejetons formellement l'approche mécaniste traditionnelle qui sépare le physique du tactique. Le joueur n'est pas une machine, c'est une <strong>Structure Hyper-Complexe</strong> composée de 6 dimensions qui doivent être entraînées simultanément lors de chaque exercice :</p>
+        
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header"><span style="font-family: 'Oswald'; font-size:1.2rem; color:var(--text-primary)">CONDITIONNELLE</span> <span class="card-tag">LE MOTEUR</span></div>
+                <p>La capacité physique brute. Force, vitesse, puissance aérobie, tolérance à la répétition des sprints.</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><span style="font-family: 'Oswald'; font-size:1.2rem; color:var(--text-primary)">COGNITIVE</span> <span class="card-tag">LE LOGICIEL</span></div>
+                <p>Le traitement de l'information. La perception de l'espace, la prise de décision sous pression extrême.</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><span style="font-family: 'Oswald'; font-size:1.2rem; color:var(--text-primary)">COORDINATIVE</span> <span class="card-tag">LE GESTE</span></div>
+                <p>La biomécanique pure. Qualité du geste technique (passe, contrôle orienté) en mouvement.</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><span style="font-family: 'Oswald'; font-size:1.2rem; color:var(--text-primary)">SOCIO-AFFECTIVE</span> <span class="card-tag">LE LIEN</span></div>
+                <p>La connexion entre les joueurs. L'empathie tactique, comprendre les intentions de son partenaire.</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><span style="font-family: 'Oswald'; font-size:1.2rem; color:var(--text-primary)">ÉMOTIVE-VOLITIVE</span> <span class="card-tag">LE CŒUR</span></div>
+                <p>La gestion de la peur, du stress, du courage. La volonté de se surpasser dans l'adversité.</p>
+            </div>
+            <div class="card">
+                <div class="card-header"><span style="font-family: 'Oswald'; font-size:1.2rem; color:var(--text-primary)">CRÉATIVE</span> <span class="card-tag">LE TALENT</span></div>
+                <p>La capacité d'improvisation et de trouver des solutions non programmées face à un problème inédit.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. LE DOGME DE L'AMBITION (MÉTHODOLOGIE FC BARCELONE)</h2>
+        <p>L'identité de jeu du FC Venoge repose sur les 4 piliers inébranlables de l'académie FC Barcelone :</p>
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="block-title">MÉS POSSESSIÓ QUE EL RIVAL</h3>
+                <p><strong>Dominance par le ballon.</strong> Avoir la possession n'est pas de l'esthétisme, c'est l'outil défensif absolu. Si nous avons le ballon, le rival ne peut pas marquer. Nous attirons la pression pour désorganiser l'adversaire.</p>
+            </div>
+            <div class="card">
+                <h3 class="block-title">JUGAR A CAMP CONTRARI</h3>
+                <p><strong>Pression territoriale.</strong> L'équipe doit s'installer dans la moitié de terrain adverse. La ligne défensive doit camper à 45 mètres de notre but pour étouffer toute relance et réduire la distance vers la cage adverse.</p>
+            </div>
+            <div class="card">
+                <h3 class="block-title">SUPERAR LÍNIES</h3>
+                <p><strong>Verticalité intelligente.</strong> La possession stérile (en U) est interdite. Chaque passe doit avoir une intention de nuisance. L'objectif de la passe est d'éliminer un ou plusieurs adversaires (casser des lignes).</p>
+            </div>
+            <div class="card">
+                <h3 class="block-title">NIVELL COMPETITIU</h3>
+                <p><strong>L'ambition bat le talent.</strong> La volonté féroce de gagner chaque duel individuel est la fondation du système. Sans agressivité dans la récupération et courage dans la conservation, la tactique est inutile.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">3. NEUROSCIENCES : LA GESTION DU CERVEAU</h2>
+        <p>L'apprentissage tactique dépend de l'état émotionnel du joueur (Source : Guide Méthodologique). Le coach agit directement sur deux zones du cerveau :</p>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>ZONE CÉRÉBRALE</th>
+                    <th>DÉCLENCHEUR (ACTION DU COACH)</th>
+                    <th>EFFET SUR LE JOUEUR & LE JEU</th>
+                    <th>LIGNE DE CONDUITE STAFF</th>
+                </tr>
+                <tr>
+                    <td><strong>L'AMYGDALE</strong><br><span style="font-size:0.8rem; color:#888;">(Cerveau Reptilien / Survie)</span></td>
+                    <td>Peur de l'erreur, stress excessif, cris constants depuis la touche, menace de sanction immédiate.</td>
+                    <td>Paralysie cognitive. Le joueur refuse le jeu ("Dégagement panique"), perd sa créativité et se cache (fuite).</td>
+                    <td>Créer un climat de sécurité psychologique. <strong>Sanctionner l'erreur de paresse, mais encourager l'erreur d'initiative.</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>L'HIPPOCAMPE</strong><br><span style="font-size:0.8rem; color:#888;">(Centre de la Mémoire / Apprentissage)</span></td>
+                    <td>Plaisir de jouer, curiosité stimulée, défis adaptés à son niveau, autonomie de décision.</td>
+                    <td>Le joueur mémorise les circuits tactiques, trouve des solutions créatives et joue de manière fluide (Flow).</td>
+                    <td>Utiliser la méthode interrogative ("Pourquoi as-tu fait ça ?"). Ludifier la tâche via des règles de provocation.</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 02</span>
+        <h1 class="chapter-title">LE MODÈLE <span>DE JEU</span></h1>
+        
+        <p>Le football n'est pas statique. Notre système de base <strong>(1-4-3-3)</strong> n'est qu'une position de départ (un numéro de téléphone). L'équipe est une structure organique qui se déforme en fonction des 4 Moments du Jeu.</p>
+
+        <h2 class="section-title">PHASE 1 : L'ORGANISATION OFFENSIVE (AVEC BALLON)</h2>
+        <p><strong>Objectif absolu :</strong> Attirer pour Libérer (Influence FC Barcelone ).</p>
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="block-title">STRUCTURE & GÉOMÉTRIE</h3>
+                <p>L'équipe se déforme en <strong>2-3-5</strong> ou <strong>2-4-4</strong> (Box Midfield).</p>
+                <ul class="custom-list">
+                    <li><strong>Le Gardien (1) :</strong> Intègre la ligne défensive comme un libéro offensif.</li>
+                    <li><strong>Les Centraux (4-5) :</strong> S'écartent au maximum de la surface (Split) pour étirer le premier rideau adverse.</li>
+                    <li><strong>Les Ailiers (7-11) :</strong> Doivent avoir "de la craie sur les chaussures". Ils fixent la largeur maximale pour ouvrir les demi-espaces intérieurs.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 class="block-title">LA TRANSITION ARTIFICIELLE</h3>
+                <p>Nous refusons la possession lente. Nous provoquons le pressing.</p>
+                <ul class="custom-list">
+                    <li><strong>L'Appât (Baiting) :</strong> Le défenseur central stoppe le ballon (contrôle semelle). Il reste immobile pour exaspérer l'attaquant.</li>
+                    <li><strong>Le Déclencheur (Trigger) :</strong> Dès que l'adversaire "saute" (Jump) pour presser, l'espace se crée dans son dos.</li>
+                    <li><strong>La Connexion :</strong> Passe verticale violente vers le 3ème homme (Milieu) libéré.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">PHASE 2 : LA TRANSITION DÉFENSIVE (PERTE DE BALLE)</h2>
+        <p><strong>Objectif absolu :</strong> Récupération en moins de 5 secondes (Gegenpressing).</p>
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="block-title">COMPORTEMENT IMMÉDIAT</h3>
+                <ul class="custom-list">
+                    <li><strong>Interdiction de reculer :</strong> À la seconde où le ballon est perdu, le joueur le plus proche "saute" sur le nouveau porteur. Zéro délai de lamentation.</li>
+                    <li><strong>La Nuée d'Abeilles :</strong> Les joueurs adjacents réduisent l'espace (densité) pour asphyxier le porteur avant qu'il ne lève la tête.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 class="block-title">PERTE PROPRE vs PERTE SALE</h3>
+                <ul class="custom-list">
+                    <li><strong>Perte Sale (Dirty Loss) :</strong> Perte dans un duel ou un cafouillage. L'équipe est déjà dense. ➔ <em>Gegenpressing immédiat.</em></li>
+                    <li><strong>Perte Propre (Clean Loss) :</strong> Perte sur une passe interceptée alors que l'équipe était déployée au large. ➔ <em>Danger extrême. Sprint de repli immédiat vers l'axe (Entonnoir) pour fermer l'accès au but.</em></li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">PHASE 3 : L'ORGANISATION DÉFENSIVE (SANS BALLON)</h2>
+        <p><strong>Objectif absolu :</strong> Protéger l'axe, orienter l'adversaire vers les lignes de touche.</p>
+        <div class="card">
+            <h3 class="block-title">LE CODE MOTEUR/FREIN</h3>
+            <p>Notre ligne défensive campe haut (Zone Pressante). Pour éviter de se faire prendre dans le dos, elle réagit à l'état du porteur de balle adverse :</p>
+            <ul class="custom-list">
+                <li><strong>SI LE PORTEUR EST CADRÉ (Tête baissée) :</strong> Il ne peut pas jouer long. ➔ <strong>LA LIGNE MONTE (Moteur)</strong> pour réduire les espaces et étouffer l'adversaire.</li>
+                <li><strong>SI LE PORTEUR EST LIBRE (Tête levée) :</strong> Il a le temps d'ajuster une passe profonde. ➔ <strong>LA LIGNE RECULE (Frein)</strong> pour protéger la profondeur (Course vers son propre but).</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">PHASE 4 : LA TRANSITION OFFENSIVE (RÉCUPÉRATION)</h2>
+        <p><strong>Objectif absolu :</strong> Verticalité foudroyante.</p>
+        <ul class="custom-list">
+            <li><strong>Le Premier Regard :</strong> Lors de la récupération, le premier regard doit TOUJOURS scruter la profondeur vers l'avant. Peut-on punir en 3 passes ?</li>
+            <li><strong>Si l'axe est fermé :</strong> Si la contre-attaque est bloquée, le joueur ne force pas. Il sort le ballon de la zone de pression (Renversement/Passe en retrait) et l'équipe bascule en Phase 1.</li>
+        </ul>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 03</span>
+        <h1 class="chapter-title">PROFILS <span>DE POSTE</span></h1>
+        <p>Cahier des charges chirurgical pour chaque position sur le terrain (Source : CIDARF / Bielsa Position Roles).</p>
+
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th style="width:20%">POSTE & RÔLE</th>
+                    <th style="width:40%">COMPORTEMENT OFFENSIF (BALLE AU PIED)</th>
+                    <th style="width:40%">COMPORTEMENT DÉFENSIF (SANS BALLON)</th>
+                </tr>
+                <tr>
+                    <td><strong>GARDIEN (1)</strong><br><span style="font-size:0.8rem; font-weight:normal; color:white;">Libéro & Relanceur</span></td>
+                    <td>Doit agir comme un joueur de champ. Offre une ligne de passe constante et sécurisante en soutien. Maîtrise absolue du jeu court et moyen sous haute pression. Interdiction du dégagement panique.</td>
+                    <td>Gestion proactive de la profondeur derrière la ligne défensive haute (rôle de libéro). Communication permanente (il voit tout le terrain). Courage extrême dans les sorties aériennes et au sol.</td>
+                </tr>
+                <tr>
+                    <td><strong>CENTRAUX (4-5)</strong><br><span style="font-size:0.8rem; font-weight:normal; color:white;">Les Constructeurs</span></td>
+                    <td>Capacité primordiale à <strong>FIXER</strong> (conduire le ballon pour engager l'attaquant et libérer un milieu). Maîtrise de la passe cassante (Line-breaking) puissante au sol vers l'axe central.</td>
+                    <td>Anticipation et lecture du jeu. Doivent défendre en avançant (Interception agressive) plutôt qu'en reculant. Gagner ses duels physiques et aériens est une obligation absolue.</td>
+                </tr>
+                <tr>
+                    <td><strong>LATÉRAUX (2-3)</strong><br><span style="font-size:0.8rem; font-weight:normal; color:white;">Les Hybrides</span></td>
+                    <td>Intelligence situationnelle aiguë : Rester très large pour étirer la ligne adverse, ou rentrer à l'intérieur (Inverted Fullback) pour créer un surnombre au milieu. Capacité physique de répétition des sprints.</td>
+                    <td>Vigilance extrême (Fermeture) au 2ème poteau sur les centres adverses venus de l'opposé. Maîtrise totale du duel 1v1 défensif dans le couloir (Cadrage sans se jeter).</td>
+                </tr>
+                <tr>
+                    <td><strong>PIVOT (6)</strong><br><span style="font-size:0.8rem; font-weight:normal; color:white;">Le Cerveau</span></td>
+                    <td>Jeu rapide et fluide en 1 ou 2 touches maximum. Oriente le jeu et dicte le tempo (Switchs fréquents). Tête perpétuellement en mouvement (Scannage radar à 360° avant réception).</td>
+                    <td>L'homme de l'équilibre. Toujours positionné en soutien, derrière la ligne de ballon (Offre une sortie de secours). Lit les espaces vides et compense systématiquement les montées de ses partenaires.</td>
+                </tr>
+                <tr>
+                    <td><strong>INTERIEURS (8-10)</strong><br><span style="font-size:0.8rem; font-weight:normal; color:white;">Les Infiltrés</span></td>
+                    <td>Réception parfaite entre les lignes adverses (Orientation corporelle de profil). Capacité athlétique à répéter les courses de rupture verticales dans la surface (Profil Box-to-box).</td>
+                    <td>Première lame du pressing haut. Harcèlement intense. Fermeture intelligente des lignes de passe intérieures pour forcer obligatoirement le jeu adverse sur les côtés.</td>
+                </tr>
+                <tr>
+                    <td><strong>AILIERS (7-11)</strong><br><span style="font-size:0.8rem; font-weight:normal; color:white;">Les Déséquilibrants</span></td>
+                    <td>Domination absolue en 1 contre 1. Discipline tactique stricte pour fixer la largeur maximale (Craie aux chaussures). Appels explosifs et diagonaux dans le dos de la ligne défensive.</td>
+                    <td>Repli défensif solidaire. Doivent suivre scrupuleusement la montée du latéral adverse pour ne pas laisser notre propre latéral en 1 contre 2. Premier rideau de pressing latéral.</td>
+                </tr>
+                <tr>
+                    <td><strong>ATTAQUANT (9)</strong><br><span style="font-size:0.8rem; font-weight:normal; color:white;">Le Finisseur</span></td>
+                    <td>Jeu d'appui solide (Remise de dos). Fixation physique des défenseurs centraux. Finition glaciale et spontanée (1ère intention) dans la zone de vérité (Zone 14, Surface).</td>
+                    <td>Le tout premier défenseur de l'équipe. Déclenche le signal du pressing et l'oriente (ferme l'axe par sa course arquée pour forcer la relance adverse sur un côté spécifique).</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 04</span>
+        <h1 class="chapter-title">ENCYCLOPÉDIE <span>TECHNIQUE</span></h1>
+        
+        <p>Ce chapitre est l'intégration intégrale et non-filtrée des documents <strong>"Técnica - FC BARCELONE "</strong>, <strong>"Daniel do Carmo "</strong> et <strong>"THAKHI PERFORMANCE "</strong>. La technique n'est pas définie comme un exploit de cirque, mais comme la résolution optimale d'un problème tactique.</p>
+
+        <div class="quote-block">
+            "La technique est l'exécution biomécanique d'une décision cognitive préalable. Un geste parfait pris au mauvais moment est une erreur tactique."
+        </div>
+
+        <h2 class="section-title">PHASE OFFENSIVE (AVEC BALLON)</h2>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header"><span style="font-size: 1.2rem; font-family: 'Oswald'; color: var(--accent-gold);">1. EL CONTROL (La Réception)</span></div>
+                <p>Action de s'approprier le ballon pour donner une continuité fluide à l'action. Le ballon ne doit jamais mourir dans les pieds.</p>
+                <ul class="custom-list">
+                    <li><strong>Cognitif (Avant) :</strong> Scanner l'environnement. Avoir déjà décidé de la prochaine action.</li>
+                    <li><strong>Moteur (Jambe Éloignée) :</strong> Contrôler avec la jambe la plus éloignée de l'adversaire (Cama allunyada) pour mettre son corps en bouclier naturel.</li>
+                    <li><strong>Dynamique :</strong> Attaquer le ballon, ne pas l'attendre. Le contrôle doit être <strong>orienté</strong> vers l'espace libre ou le futur partenaire.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span style="font-size: 1.2rem; font-family: 'Oswald'; color: var(--accent-gold);">2. EL PASE (Le Lien)</span></div>
+                <p>Le principe de base du jeu collectif. Une passe n'est pas un transport de cuir, c'est un message envoyé au partenaire.</p>
+                <ul class="custom-list">
+                    <li><strong>Surface (Sécurité vs Distance) :</strong> L'intérieur du pied garantit la sécurité et la précision courte. Le coup de pied (empeine) est requis pour les changements d'aile rapides.</li>
+                    <li><strong>Le Message (Intensité) :</strong> Une passe appuyée crie "Tu as du temps, tourne-toi !". Une passe adoucie murmure "Garde-la, joue en remise, danger proche !".</li>
+                    <li><strong>Biomécanique :</strong> Le pied d'appui doit pointer très exactement vers la cible. Ambidextrie requise.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span style="font-size: 1.2rem; font-family: 'Oswald'; color: var(--accent-gold);">3. LA CONDUCCIÓN (Progression)</span></div>
+                <p>L'action de transporter le ballon. Elle est souvent sur-utilisée par les jeunes. Elle doit avoir un but précis.</p>
+                <ul class="custom-list">
+                    <li><strong>Zone Centrale :</strong> Conduire pour <strong>FIXER</strong>. J'avance vers le défenseur central pour l'obliger à sortir sur moi, ce qui libère mon attaquant dans son dos.</li>
+                    <li><strong>Zone Latérale :</strong> Conduire pour isoler le latéral adverse et préparer le 1 contre 1.</li>
+                    <li><strong>Vision :</strong> La conduite se fait tête levée (vision périphérique) pour scanner les options de passe.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span style="font-size: 1.2rem; font-family: 'Oswald'; color: var(--accent-gold);">4. EL REGATE (Le Dribble)</span></div>
+                <p>Action d'élimination individuelle. Elle doit être utilisée chirurgicalement en zone de finition ou sur les ailes.</p>
+                <ul class="custom-list">
+                    <li><strong>Les 3 Phases :</strong> 1. Finta (Feinte corporelle de déséquilibre) -> 2. Sortie (Souvent de l'extérieur du pied) -> 3. Changement de rythme (Accélération explosive).</li>
+                    <li><strong>Quand NE PAS l'utiliser :</strong> Si une passe avantageuse est ouverte, dans sa propre surface de réparation, ou en phase de transition défensive (danger de perte propre).</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <div class="card-header"><span style="font-size: 1.2rem; font-family: 'Oswald'; color: var(--accent-gold);">5. EL TIRO (La Finition)</span></div>
+                <p>Toute tentative d'envoyer le ballon dans le but adverse. La précision et l'équilibre priment sur la puissance aveugle.</p>
+                <ul class="custom-list">
+                    <li><strong>Surface de contact :</strong> L'os dur du cou-de-pied (Empeine frontal) pour la puissance, l'intérieur pour le placement.</li>
+                    <li><strong>Biomécanique :</strong> Le bras opposé au pied de frappe doit s'ouvrir violemment pour maintenir l'équilibre du corps. Le pied d'appui doit être posé à côté du ballon (jamais derrière).</li>
+                    <li><strong>Cognitif :</strong> Frapper en 1ère intention dès qu'une position optimale (Zone 14) est trouvée.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 50px;">PHASE DÉFENSIVE (SANS BALLON)</h2>
+        
+        <div class="grid-2">
+            <div class="card" style="border-color: var(--border-dim);">
+                <div class="card-header"><span style="font-size: 1.2rem; font-family: 'Oswald'; color: var(--accent-red);">6. LA ENTRADA (Le Tacle)</span></div>
+                <p>Action défensive au sol pour déposséder l'adversaire. C'est considéré comme une "erreur" si le joueur pouvait défendre debout (Cadrage).</p>
+                <ul class="custom-list">
+                    <li><strong>Moment clé :</strong> N'intervenir que lorsque l'adversaire commet une erreur technique (pousse son ballon trop loin, perd le contrôle).</li>
+                    <li><strong>Biomécanique :</strong> Baisser le centre de gravité. Ne <strong>jamais</strong> défendre de face (risque majeur de petit pont). Se positionner de profil.</li>
+                    <li><strong>Règle d'Or :</strong> Ne pas se jeter au milieu du terrain (si éliminé, le bloc est ouvert). Le tacle est toléré en zone défensive critique.</li>
+                </ul>
+            </div>
+
+            <div class="card" style="border-color: var(--border-dim);">
+                <div class="card-header"><span style="font-size: 1.2rem; font-family: 'Oswald'; color: var(--accent-red);">7. LA INTERCEPTACIÓN (Anticipation)</span></div>
+                <p>Action de couper la trajectoire d'une passe avant qu'elle n'atteigne le receveur adverse. Exige une lecture tactique supérieure.</p>
+                <ul class="custom-list">
+                    <li><strong>Cognitif :</strong> Lire les yeux et l'orientation corporelle du passeur adverse. Maintenir une vision périphérique (voir le ballon ET l'adversaire direct).</li>
+                    <li><strong>Biomécanique :</strong> Intercepter avec la <strong>jambe éloignée</strong> pour allonger son rayon d'intervention.</li>
+                    <li><strong>Continuité :</strong> Interdire de repousser bêtement le ballon (Pointu). Il faut contrôler la balle (Intérieur du pied) pour initier instantanément une transition offensive.</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="border-color: var(--border-dim);">
+                <div class="card-header"><span style="font-size: 1.2rem; font-family: 'Oswald'; color: var(--accent-red);">8. EL RECHACE (Le Dégagement)</span></div>
+                <p>Action d'éloigner le ballon d'une zone de danger critique lorsque la relance courte est impossible.</p>
+                <ul class="custom-list">
+                    <li><strong>Tactique :</strong> Ne pas dégager au hasard dans l'axe. Dégager avec SENS : viser les couloirs latéraux ou chercher l'attaquant de pointe (Pivot) pour allonger le bloc équipe.</li>
+                    <li><strong>Zonage :</strong> En zone médiane ou de finition, le Rechace est interdit ; on priorise le contrôle ou le contre-pressing. Uniquement autorisé dans les 25 derniers mètres sous pression extrême.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 05</span>
+        <h1 class="chapter-title">MICRO-HABITUDES <span>(FC BARCELONE)</span></h1>
+        
+        <p>Les "Hàbits" issus de l'académie FC Barcelone sont les détails biomécaniques et cognitifs invisibles au spectateur, mais qui différencient le joueur élite du joueur amateur.</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <h3 class="block-title" style="color:var(--venoge-gold);">1. AMAGAR (CACHER L'INTENTION)</h3>
+                <p><strong>Le Principe :</strong> L'art suprême de la tromperie. Le football est un jeu de mensonge. Le joueur de haut niveau ne doit jamais révéler son intention au défenseur avant la fraction de seconde finale de l'exécution.</p>
+                <ul class="custom-list">
+                    <li>Regarder ostensiblement à droite pour passer à gauche (No-look pass).</li>
+                    <li>Armer lourdement une frappe (feinte) pour finalement glisser une passe filtrée.</li>
+                    <li>Feinte de corps (Finta) avant même de recevoir le ballon pour déséquilibrer le marqueur.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="block-title" style="color:var(--venoge-gold);">2. CAMA ALLUNYADA (BOUCLIER)</h3>
+                <p><strong>Le Principe :</strong> L'utilisation biomécanique du corps comme bouclier protecteur. C'est l'habitude la plus difficile à automatiser mais la plus rentable sous pression.</p>
+                <ul class="custom-list">
+                    <li>Toujours contrôler, conduire et protéger avec la jambe la plus éloignée du défenseur.</li>
+                    <li>Si la pression vient de la gauche, la conduite se fait <strong>exclusivement</strong> du pied droit. Le tronc entier se place naturellement entre l'adversaire et le cuir.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="block-title" style="color:var(--venoge-gold);">3. PROFILS (ORIENTATION 3/4)</h3>
+                <p><strong>Le Principe :</strong> L'éradication du jeu à l'aveugle. Ne jamais recevoir un ballon "à plat" (le dos tourné à la progression ou le visage complètement face au porteur).</p>
+                <ul class="custom-list">
+                    <li>Toujours ouvrir les épaules et orienter son corps de biais (trois-quarts).</li>
+                    <li><strong>Objectif Cognitif :</strong> L'œil doit capter d'où vient la passe (le Passé) et l'espace vers où l'on veut l'envoyer (le Futur) dans le même champ de vision périphérique.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 60px;">GLOSSAIRE ESPACES DE PHASES (SEIRUL·LO)</h2>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th style="width: 25%;">ESPACE TACTIQUE</th>
+                    <th style="width: 75%;">DÉFINITION & RÔLE COGNITIF</th>
+                </tr>
+                <tr>
+                    <td><strong>ESPACE D'INTERVENTION</strong></td>
+                    <td>L'espace de combat immédiat autour du porteur de balle (Le Duel). Les joueurs dans cette zone ont besoin d'agressivité, de technique pure et de vitesse d'exécution. C'est la zone du chaos.</td>
+                </tr>
+                <tr>
+                    <td><strong>ESPACE D'AIDE MUTUELLE</strong></td>
+                    <td>La zone annulaire juste autour de l'espace d'intervention. Rôle : Les joueurs doivent offrir des solutions de passes courtes (Appuis/Soutiens) et fermer les lignes en cas de perte (Gegenpressing local).</td>
+                </tr>
+                <tr>
+                    <td><strong>ESPACE DE COOPÉRATION</strong></td>
+                    <td>Les vastes espaces éloignés du ballon. <strong>C'est l'espace de l'intelligence.</strong> Les joueurs ici (ex: ailier opposé, défenseur éloigné) ne doivent pas être obnubilés par la balle. Ils assurent l'équilibre, fixent la largeur (craie), et gèrent la vigilance défensive (marquage préventif).</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 06</span>
+        <h1 class="chapter-title">LE MICROCYCLE <span>STRUCTURÉ</span></h1>
+        
+        <p>L'organisation scientifique et inviolable de la semaine d'entraînement (Source : Albert Roca / Francisco Seirul·lo). L'objectif n'est pas d'épuiser l'athlète de manière linéaire, mais de conditionner ses structures physiologiques pour atteindre un pic de forme le samedi, tout en respectant les temps de récupération biologique.</p>
+
+        <h2 class="section-title">L'ONDULATION DE LA CHARGE D'ENTRAÎNEMENT</h2>
+        <div class="quote-block" style="border-left-color: var(--venoge-gold); font-size: 1.2rem; padding: 20px;">
+            <strong>ALERTE RPE :</strong> Ce schéma d'ondulation dicte l'architecture de la semaine. Une erreur dans ce dosage (ex: proposer un entraînement physique épuisant le vendredi) détruit mécaniquement la performance du match. L'entraîneur est l'unique responsable de cette gestion.
+        </div>
+
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th style="width:15%; background:var(--bg-card); color:var(--text-primary); border-bottom:none;">JOUR</th>
+                    <th style="width:30%; background:var(--bg-card); color:var(--text-primary); border-bottom:none;">OBJECTIF PHYSIQUE</th>
+                    <th style="width:35%; background:var(--bg-card); color:var(--text-primary); border-bottom:none;">OBJECTIF TACTIQUE (CONTENU)</th>
+                    <th style="width:20%; background:var(--bg-card); color:var(--text-primary); border-bottom:none;">INTENSITÉ (RPE)</th>
+                </tr>
+                <tr>
+                    <td style="border-left: 5px solid var(--accent-red); font-family: 'Oswald'; font-size: 1.2rem; color: white;">MARDI<br><span style="font-size: 0.8rem; color: var(--text-secondary);">J-4</span></td>
+                    <td><strong>FORCE & EXPLOSIVITÉ</strong><br>Recrutement massif des Fibres Rapides (Type IIx).<br>Développement via la Méthode par Contraste de charge.</td>
+                    <td><strong>MICRO-TACTIQUE</strong><br>Bataille féroce dans l'espace réduit (Duels agressifs, 1v1, 2v2, 3v3).<br>Gros travail de technique individuelle (conservation sous pression).</td>
+                    <td><strong style="color: var(--accent-red); font-size: 1.2rem;">ÉLEVÉE (8-9/10)</strong><br><span style="color: var(--text-secondary);">Jour d'Acquisition (Tension musculaire max)</span></td>
+                </tr>
+                <tr>
+                    <td style="border-left: 5px solid var(--accent-gold); font-family: 'Oswald'; font-size: 1.2rem; color: white;">JEUDI<br><span style="font-size: 0.8rem; color: var(--text-secondary);">J-2</span></td>
+                    <td><strong>ENDURANCE SPÉCIFIQUE</strong><br>Développement de la Puissance Aérobie intégrée au jeu.<br>Répétition d'efforts longs et intenses.</td>
+                    <td><strong>MACRO-TACTIQUE</strong><br>Grand Jeu (11v11, 10v10 sur terrain entier ou 3/4).<br>Travail global des sorties de balle, du bloc équipe et du plan de match.</td>
+                    <td><strong style="color: var(--accent-gold); font-size: 1.2rem;">MOYENNE (7/10)</strong><br><span style="color: var(--text-secondary);">Jour d'Optimisation (Durée/Volume)</span></td>
+                </tr>
+                <tr>
+                    <td style="border-left: 5px solid var(--pitch-green); font-family: 'Oswald'; font-size: 1.2rem; color: white;">VENDREDI<br><span style="font-size: 0.8rem; color: var(--text-secondary);">J-1</span></td>
+                    <td><strong>VITESSE & TONUS</strong><br>Réveil neural, explosivité pure et temps de réaction.<br>Recherche impérative de la fraîcheur physique absolue.</td>
+                    <td><strong>DÉTAILS & STRATÉGIE</strong><br>Ateliers ludiques de finition, vivacité pure sans charge.<br>Répétition des Coups de Pieds Arrêtés (CPA) et ajustements (Shadow Play).</td>
+                    <td><strong style="color: var(--pitch-green); font-size: 1.2rem;">FAIBLE (3-4/10)</strong><br><span style="color: var(--text-secondary);">Jour d'Activation (Mental & Neural)</span></td>
+                </tr>
+                <tr>
+                    <td style="border-left: 5px solid var(--accent-blue); font-family: 'Oswald'; font-size: 1.2rem; color: white;">SAMEDI<br><span style="font-size: 0.8rem; color: var(--text-secondary);">J0</span></td>
+                    <td colspan="3" style="text-align: center; font-family: 'Oswald'; font-size: 1.5rem; letter-spacing: 5px; color: var(--text-primary); padding: 30px;">
+                        COMPÉTITION (MATCH OFFICIEL)
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 07</span>
+        <h1 class="chapter-title">PÉDAGOGIE <span>DE TERRAIN</span></h1>
+        
+        <p>Le code de conduite inébranlable du staff sur le gazon (Source : Document Interne Racing Barcelona School - RBS). L'exigence tactique commence par l'excellence pédagogique du duo d'entraîneurs.</p>
+
+        <h2 class="section-title">1. L'EXIGENCE PRÉ-SÉANCE</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="block-title">LE BRIEFING (VESTIAIRE)</h3>
+                <p>Le "Quoi" (contenu de la séance) et le "Pourquoi" (l'objectif tactique ou athlétique) sont expliqués au tableau dans le vestiaire. <strong>Règle stricte :</strong> Interdiction des longs monologues théoriques une fois les joueurs sur le gazon. Le terrain est fait pour bouger.</p>
+            </div>
+            <div class="card">
+                <h3 class="block-title">LA LOGISTIQUE DU MATÉRIEL</h3>
+                <p>Le temps est précieux. Les ballons, les cônes et les chasubles doivent être stratégiquement répartis autour des zones de jeu bien avant le coup de sifflet. L'entraîneur adjoint est le garant de ce "stock" opérationnel pour alimenter le flux continu.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. GESTION DE L'INTERVENTION (PENDANT LA SÉANCE)</h2>
+        <div class="grid-2">
+            <div class="card" style="border-left-color: var(--accent-red);">
+                <h3 class="block-title" style="color:var(--accent-red);">LA RÈGLE DE LA CONTINUITÉ (LE FLUX)</h3>
+                <p>L'intensité d'une séance ne se mesure pas à la course sans ballon, mais au rythme de jeu. Si le ballon sort des limites, le coach en injecte un nouveau <strong>immédiatement</strong> dans le jeu. La fréquence cardiaque de l'équipe et l'attention cognitive ne doivent jamais chuter.</p>
+                <p><em>Dogme : "Pas de files d'attente, pas de temps morts de réflexion au milieu d'un exercice."</em></p>
+            </div>
+            
+            <div class="card" style="border-left-color: var(--venoge-gold);">
+                <h3 class="block-title" style="color:var(--venoge-gold);">LA MÉTHODE DU GEL (STOP-PLAY & FEEDBACK)</h3>
+                <p>Pour corriger une erreur structurelle, l'entraîneur arrête le jeu (Gel). L'intervention doit être chirurgicale et suivre ce protocole strict :</p>
+                <ul class="custom-list">
+                    <li><strong>Questionnement :</strong> ("Que voyais-tu à ce moment précis ? Pourquoi as-tu choisi cette passe ?"). Sollicite l'Hippocampe.</li>
+                    <li><strong>Démonstration :</strong> Montrer le geste ou l'attitude corporelle juste.</li>
+                    <li><strong>Relance :</strong> Reprendre le jeu immédiatement.</li>
+                </ul>
+                <p><em>Dogme : Ne corriger QUE l'objectif central de l'exercice en cours. Si l'exercice travaille la sortie de balle, on ne gèle pas le jeu pour corriger un mauvais tir.</em></p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 08</span>
+        <h1 class="chapter-title">INGÉNIERIE <span>DE LA TÂCHE</span></h1>
+
+        <p>L'art scientifique de construire un exercice efficace (Source : Architecture de l'Entraînement & FCB). Nous ne copions pas des exercices esthétiques vus sur Internet, nous concevons des contextes d'apprentissage qui répondent à la loi de la Spécificité.</p>
+
+        <h2 class="section-title">1. LE "MATCH D'EFFICACITÉ" (EFFICIENCY MATCH)</h2>
+        <p>Il s'agit de la forme suprême de l'entraînement (FCB), simulant le chaos contrôlé du match officiel tout en concentrant les répétitions tactiques.</p>
+        <div class="card">
+            <ul class="custom-list">
+                <li><strong>Le Format :</strong> 9 contre 9 + 2 Gardiens (disposés sur 3/4 de terrain) ou 8v8+2.</li>
+                <li><strong>Le Cœur du Travail :</strong> Travail exhaustif des principes macro-tactiques (Exploitation de la largeur, appels en profondeur, gestion brutale des transitions offensives/défensives).</li>
+                <li><strong>La Règle Impérative :</strong> Il faut <strong>TOUJOURS</strong> inclure la règle du hors-jeu, même sur terrain réduit. Le cerveau de la ligne défensive doit être conditionné à gérer la profondeur et l'alignement.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title">2. L'ART DES RÈGLES DE PROVOCATION</h2>
+        <p>En méthodologie Elite, l'entraîneur ne donne pas d'ordres directs hurlés depuis la touche ("Joue à droite !"). Il agit comme un ingénieur : il manipule les règles de l'exercice (les contraintes environnementales) pour forcer le cerveau des joueurs à s'adapter et à trouver la solution par eux-mêmes (Apprentissage implicite).</p>
+        
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th style="width: 30%;">OBJECTIF TACTIQUE RECHERCHÉ</th>
+                    <th style="width: 70%;">LA RÈGLE IMPOSÉE À L'ENTRAÎNEMENT (CONTRAINTE)</th>
+                </tr>
+                <tr>
+                    <td><strong>JEU VERTICAL & PROFONDEUR</strong></td>
+                    <td>"Interdiction formelle de jouer une passe en arrière une fois que le ballon a franchi la ligne médiane adverse."</td>
+                </tr>
+                <tr>
+                    <td><strong>GEGENPRESSING (INTENSITÉ)</strong></td>
+                    <td>"Si l'équipe récupère le ballon et marque dans un délai strictement inférieur à 5 secondes, le but compte TRIPLE."</td>
+                </tr>
+                <tr>
+                    <td><strong>EXPLOITATION DE LA LARGEUR</strong></td>
+                    <td>"Un but n'est validé que si le ballon a circulé par les deux couloirs latéraux lors de la séquence de possession précédente."</td>
+                </tr>
+                <tr>
+                    <td><strong>PATIENCE & ATTIRANCE (DE ZERBI)</strong></td>
+                    <td>"Un défenseur central n'a pas le droit d'effectuer une passe si aucun attaquant adverse ne se trouve à moins de 3 mètres de lui."</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 09</span>
+        <h1 class="chapter-title">PROTOCOLE <span>PHYSIQUE</span></h1>
+        
+        <p>Philosophie fondamentale : Nous construisons des athlètes fonctionnels, pas des culturistes. Le travail de la force n'a de sens que s'il est directement et immédiatement transférable au geste technique sur le terrain (Source : G. Cometti / M. Boyle / Lectura FCB).</p>
+
+        <h2 class="section-title">1. L'ÉCHAUFFEMENT FONCTIONNEL OBLIGATOIRE (15 MIN)</h2>
+        <p>Il ne s'agit pas de "courir autour du terrain". C'est un travail de prévention stricte et biomécanique exécuté avant chaque séance intense (Mardi/Jeudi). Il suit une structure immuable :</p>
+        
+        <div class="grid-2">
+            <div class="card">
+                <ul class="custom-list">
+                    <li><strong>Libération :</strong> Mobilité articulaire profonde ciblant la Cheville, la Hanche et la Cage thoracique (Mobility).</li>
+                    <li><strong>Activation :</strong> Gainage dynamique (Core Control) et activation des Fessiers (Ponts) pour réveiller la chaîne postérieure.</li>
+                    <li><strong>Intégration :</strong> Apprentissage du contrôle moteur en chaîne fermée (Squat Unipodal, Fentes multidirectionnelles).</li>
+                </ul>
+            </div>
+            <div class="card" style="border-color: var(--accent-red);">
+                <h3 class="block-title" style="color:var(--accent-red);">FOCUS : LANDING MECHANICS</h3>
+                <p>Apprendre à atterrir au sol en absorbant le choc sans bruit ("Mode Ninja"), avec les genoux alignés sur les orteils et les fesses en arrière.</p>
+                <p><strong>C'est le facteur de prévention numéro 1 contre la rupture des ligaments croisés antérieurs (LCA).</strong></p>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. LE DÉVELOPPEMENT DE LA FORCE (LE MARDI)</h2>
+        <div class="quote-block">
+            "La méthode par Contraste : le mélange brutal de l'haltérophilie et de la technique du footballeur." (G. Cometti)
+        </div>
+        <p>Le but est d'imposer une charge très lourde suivie instantanément d'un mouvement explosif sur le terrain pour recruter au maximum les fibres musculaires rapides (Type IIx - Potentiation post-activation).</p>
+        <div class="card">
+            <h3 class="block-title" style="color:var(--venoge-gold);">LE CIRCUIT INTÉGRÉ TYPE (ROCA/COMETTI) :</h3>
+            <ul class="custom-list">
+                <li><strong>Étape 1 (Charge Lourde / Isométrie) :</strong> 6 secondes d'effort intense pur (Chaise contre un mur, Squat lourd, ou Sauts de haies très hauts).</li>
+                <li><strong>Étape 2 (Explosion / Vitesse) :</strong> Transfert immédiat par un sprint violent de 5 à 10 mètres en direction du ballon.</li>
+                <li><strong>Étape 3 (Technique sous fatigue) :</strong> 15 secondes de combat intense en Duel 1v1 avec ballon et finition devant le but. C'est la réalité de l'effort en match.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 10</span>
+        <h1 class="chapter-title">SCOUTING & <span>PROTOCOLE MATCH</span></h1>
+        
+        <p>L'intelligence tactique en temps réel (Basé sur la <em>Fiche d'Observation Adversaire - Forward Morges</em>).</p>
+
+        <div class="quote-block" style="border-left-color: var(--venoge-gold);">
+            <strong>LA RÈGLE D'OR DES 15 MINUTES :</strong><br>
+            L'entraîneur adjoint n'est pas un spectateur. Il doit impérativement scanner et analyser la structure de l'adversaire dans le tout premier quart d'heure du match, afin de dicter les ajustements tactiques au coach principal en temps réel.
+        </div>
+
+        <h2 class="section-title">1. LA GRILLE D'ANALYSE ADVERSE (CHECKLIST)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="block-title" style="color:var(--text-primary);">ANIMATION OFFENSIVE RIVALE</h3>
+                <div class="scout-box"><input type="checkbox" checked disabled> <span><strong>Le Style :</strong> Jouent-ils un jeu long direct ou cherchent-ils la possession courte ?</span></div>
+                <div class="scout-box"><input type="checkbox" checked disabled> <span><strong>Le Cerveau :</strong> Qui est leur meneur de jeu (Playmaker) cible de notre marquage ?</span></div>
+                <div class="scout-box"><input type="checkbox" checked disabled> <span><strong>La Cible :</strong> Qui est leur maillon faible technique lors de leur relance (Déclencheur de notre pressing) ?</span></div>
+                <div class="scout-box"><input type="checkbox" checked disabled> <span><strong>Circuits :</strong> Cherchent-ils systématiquement la largeur (centres) ou l'axe (profondeur) ?</span></div>
+            </div>
+            
+            <div class="card">
+                <h3 class="block-title" style="color:var(--text-primary);">ANIMATION DÉFENSIVE RIVALE</h3>
+                <div class="scout-box"><input type="checkbox" checked disabled> <span><strong>Hauteur :</strong> Exercent-ils un pressing très haut ou reculent-ils en bloc bas d'attente ?</span></div>
+                <div class="scout-box"><input type="checkbox" checked disabled> <span><strong>Marquage :</strong> Leur défense opère-t-elle en Zone stricte (espaces ouverts entre les lignes) ou en Individuel pur (courses croisées pour les désorganiser) ?</span></div>
+                <div class="scout-box"><input type="checkbox" checked disabled> <span><strong>Transitions :</strong> Quel est leur comportement exact à la perte de balle ? Sont-ils agressifs à la chasse ou courent-ils vers leur but ?</span></div>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. LE PROTOCOLE H-1 (LE SAMEDI)</h2>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th style="width:20%">PHASE</th>
+                    <th style="width:80%">DIRECTIVES OPÉRATIONNELLES (STAFF)</th>
+                </tr>
+                <tr>
+                    <td><strong>LA CAUSERIE (H-1)</strong></td>
+                    <td>Limitée à <strong>8 minutes maximum</strong>. Le cerveau humain retient peu sous stress. Uniquement 3 concepts tactiques clés (revus le jeudi). La fin de la causerie est une mobilisation de l'Amygdale (Appel émotionnel à la fierté et au combat collectif).</td>
+                </tr>
+                <tr>
+                    <td><strong>L'ÉCHAUFFEMENT</strong></td>
+                    <td>Durée de 25 minutes, standardisée et chorégraphiée. <br><em>Séquence :</em> Activation sans ballon -> Rondo Nerveux de possession -> Possession avec orientation -> Sprints courts d'activation (Neural Priming).</td>
+                </tr>
+                <tr>
+                    <td><strong>LA MI-TEMPS</strong></td>
+                    <td>Le vestiaire suit un tempo militaire (15 min) :<br>
+                        <strong>Minutes 0-3 :</strong> Silence total. Les joueurs boivent, s'assoient, calment le rythme respiratoire et cardiaque.<br>
+                        <strong>Minutes 3-8 :</strong> Intervention du coach sur le Tableau Tactique. <em>Attention : on corrige les espaces ("Ils laissent un trou dans le dos du latéral"), on ne corrige jamais une erreur technique ("Tu as raté ta passe").</em><br>
+                        <strong>Minutes 8-10 :</strong> Pulsion de motivation intense et retour sur le terrain.
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 11</span>
+        <h1 class="chapter-title">HUMAIN & <span>DISCIPLINE</span></h1>
+        
+        <p>Le football est joué par des adolescents en construction. La gestion de l'ego, du comportement et des conflits de vestiaire est aussi vitale que l'architecture tactique (Inspiré par le management strict de Marcelo Bielsa).</p>
+
+        <h2 class="section-title">1. LE PROTOCOLE DES ABSENCES</h2>
+        <p>La règle d'or est institutionnelle et ne souffre d'aucune exception ni traitement de faveur : <strong>"NO TRAIN, NO PLAY".</strong></p>
+        <div class="grid-3">
+            <div class="card">
+                <h3 class="block-title">LE RETARD</h3>
+                <p>Un retard supérieur à 5 minutes non excusé ou non prévenu entraîne l'exclusion immédiate de la séance du jour sur le terrain.</p>
+            </div>
+            <div class="card">
+                <h3 class="block-title">L'ABSENCE</h3>
+                <p>Une absence non justifiée ou signalée à la dernière minute (moins de 24h avant l'heure de convocation au match) entraîne la non-convocation automatique pour la compétition du samedi.</p>
+            </div>
+            <div class="card">
+                <h3 class="block-title">LA BLESSURE</h3>
+                <p>Le statut de blessé n'exempte pas de l'implication de groupe. Présence obligatoire à l'entraînement (pour recevoir des soins, analyser tactiquement l'équipe, ou faire du renforcement spécifique haut du corps).</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. LA GESTION DES CONFLITS (LE VESTIAIRE SACRÉ)</h2>
+        <p>Lorsqu'un incident grave survient (entre joueurs, ou joueur/staff), la méthode d'intervention en 3 étapes garantit la protection du groupe :</p>
+        <ul class="custom-list">
+            <li><strong>Étape 1 (À Chaud, sur le terrain) :</strong> Séparation physique immédiate. Imposition du silence. Aucune discussion à chaud ni débat sous les yeux de tous (le cerveau émotionnel/amygdale empêche la raison).</li>
+            <li><strong>Étape 2 (À Froid, dans le bureau) :</strong> Entretien individuel avec le coach. L'analyse se base uniquement sur les faits, en rejetant l'émotionnel. Explication claire de la frontière comportementale franchie.</li>
+            <li><strong>Étape 3 (La Réparation Collective) :</strong> La sanction doit avoir une utilité réparatrice pour le groupe. (Ex: Nettoyage approfondi du matériel pendant une semaine, ou formulation d'excuses publiques et sincères devant le vestiaire).</li>
+        </ul>
+
+        <h2 class="section-title">3. LE SCORECARD (ÉVALUATION INDIVIDUELLE BI-ANNUELLE)</h2>
+        <p>Finis les retours affectifs du type "Tu fais une bonne saison". Chaque joueur reçoit un bilan semestriel (Décembre & Mai) impitoyable et froid, indexé sur notre grille d'exigences.</p>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th style="width:25%">PILIER ÉVALUÉ</th>
+                    <th style="width:75%">CRITÈRES MAJEURS OBSERVÉS</th>
+                </tr>
+                <tr>
+                    <td><strong>1. TECHNIQUE (Le Geste)</strong></td>
+                    <td>Maîtrise du "Contrôle orienté - Jambe éloignée" sous haute pression de match. Fiabilité et fréquence d'utilisation du pied faible. Pertinence de la "Passe Message".</td>
+                </tr>
+                <tr>
+                    <td><strong>2. TACTIQUE (Le Cerveau)</strong></td>
+                    <td>Maîtrise de la géométrie de terrain (Échelonnement, ne jamais s'aligner). Rapidité cognitive d'identification du "3ème Homme". Discipline absolue sur la gestion du hors-jeu.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. PHYSIQUE (Le Moteur)</strong></td>
+                    <td>Volume kilométrique global du match (Capacité VMA). Agressivité brute déployée dans les duels défensifs et les tacles. Tolérance à la répétition consécutive de sprints (High Speed Running).</td>
+                </tr>
+                <tr>
+                    <td><strong>4. MENTAL (Le Cœur)</strong></td>
+                    <td>Réaction immédiate post-erreur (Abattement tête basse vs Agressivité pour récupérer). Capacité de leadership (voix). Respect viscéral des horaires et du protocole de groupe.</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 12</span>
+        <h1 class="chapter-title">LE TRIANGLE <span>D'OR</span></h1>
+        
+        <p>L'équilibre du triangle Club - Joueur - Parent. La haute performance s'étend bien au-delà du stade, vers l'environnement familial et la maîtrise de l'entraînement dit "invisible".</p>
+
+        <div class="quote-block" style="border-left-color: var(--venoge-gold);">
+            <strong>POSTULAT INSTITUTIONNEL :</strong><br>
+            "Le parent est et doit rester le premier supporter émotionnel inconditionnel de son enfant. Il ne doit en aucun cas, ni sous aucun prétexte, devenir son premier entraîneur ou son agent sportif."
+        </div>
+
+        <h2 class="section-title">1. LE PACTE ÉDUCATIF & LES ENGAGEMENTS</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3 class="block-title">CE QUE DOIT LE CLUB</h3>
+                <ul class="custom-list">
+                    <li>Garantir un encadrement strictement diplômé, éduqué, ainsi qu'un cadre d'apprentissage totalement sécurisé (physique et mental).</li>
+                    <li>Prioriser le développement global de l'individu (intégration des valeurs, respect de l'autorité, éthique de travail) autant que ses compétences footballistiques pures.</li>
+                    <li>Maintenir une communication transparente, argumentée et factuelle concernant les choix sportifs (convocations du samedi, gestion du temps de jeu).</li>
+                </ul>
+            </div>
+            
+            <div class="card" style="border-color: var(--accent-gold);">
+                <h3 class="block-title" style="color:var(--accent-gold);">CE QUE DOIT LA FAMILLE</h3>
+                <ul class="custom-list">
+                    <li>Respecter les horaires avec rigueur militaire (logique de Dépose-minute, favoriser l'autonomie totale du joueur pour la préparation de son sac et dans le vestiaire).</li>
+                    <li><strong>La Règle du Zéro Coaching :</strong> Interdiction formelle de hurler des consignes tactiques ou techniques depuis la main courante. Le joueur sous pression sur le terrain ne peut pas traiter deux sources de commandes contradictoires.</li>
+                    <li>Respect inconditionnel et public envers les décisions de l'arbitrage et l'équipe adverse. Les parents en bord de terrain sont le premier outil de communication de l'image de marque du FC Venoge.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title">2. L'ENTRAÎNEMENT INVISIBLE (LA MAISON)</h2>
+        <p>L'équation de la performance est implacable et mathématique : Le club maîtrise environ 6 heures par semaine d'entraînement guidé. <strong>Le joueur et sa structure familiale sont totalement responsables de l'optimisation des 162 heures restantes de la semaine.</strong></p>
+        
+        <div class="grid-3">
+            <div class="card">
+                <h3 class="block-title" style="color:var(--text-primary);">LE SOMMEIL</h3>
+                <p>Le sommeil est le plus grand produit dopant naturel et légal au monde.</p>
+                <ul class="custom-list">
+                    <li>Minimum syndical de 8h de sommeil par nuit pour régénérer le système nerveux central.</li>
+                    <li><strong>Règle d'or :</strong> Éradication des écrans de téléphone ou console au moins 1h avant le coucher. La lumière bleue bloque la sécrétion de mélatonine et détruit le processus de récupération des fibres musculaires rapides.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 class="block-title" style="color:var(--text-primary);">LA NUTRITION</h3>
+                <p>La nourriture est l'essence du moteur VMA. Une Formule 1 ne roule pas au diesel bas de gamme.</p>
+                <ul class="custom-list">
+                    <li>Le dernier grand repas avant la compétition (règle du H-3 ou H-4) doit être dominé par des glucides à index glycémique bas (Pâtes complètes, riz, viandes blanches).</li>
+                    <li><strong>Bannissement absolu</strong> de la junk-food, des graisses saturées et des repas indigestes lors des veilles de match officiel.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 class="block-title" style="color:var(--text-primary);">L'HYDRATATION</h3>
+                <p>L'eau est le premier rempart contre les blessures (claquages, déchirures, crampes).</p>
+                <ul class="custom-list">
+                    <li>Le joueur ne doit pas boire quand il a soif (c'est déjà le signal de la déshydratation). Il doit boire en anticipation constante la veille et le matin du match.</li>
+                    <li><strong>Indicateur visuel de santé :</strong> Les urines du vendredi soir et du samedi matin doivent être parfaitement claires et abondantes.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="chapter-number">CHAPITRE 13</span>
+        <h1 class="chapter-title">PLANIFICATION <span>PRINTEMPS 2026</span></h1>
+        
+        <p>La déclinaison opérationnelle de la méthodologie sur l'agenda réel du 2nd Tour. Période couverte : <strong>Du 24 Février au 21 Juin 2026</strong>. <br>Rythme hebdomadaire d'entraînement : Mardi, Jeudi, Vendredi.</p>
+
+        <div class="quote-block" style="border-left-color: var(--alert-red); padding: 30px; font-size: 1.2rem;">
+            <strong style="color: var(--alert-red); font-family: 'Montserrat'; font-size: 1.2rem; text-transform: uppercase;">Alerte Staff : Gestion des Zones Chronobiologiques Critiques</strong><br>
+            <br>
+            <strong style="color:var(--text-primary);">1. LE PIÈGE DE PÂQUES (3 - 19 AVRIL) :</strong> Vacances longues = Période de désentraînement partiel inévitable. La semaine S7 se déroulera sans session collective. Il est vital d'activer le Programme de Maintien Individuel (Aérobie/Cardio à domicile) pour chaque joueur. La reprise en Semaine 8 devra faire l'objet d'une attention drastique (Risque de blessure musculaire majeur en cas de charge brutale).<br>
+            <br>
+            <strong style="color:var(--text-primary);">2. LE SPRINT DE MAI (SEMAINE S12) :</strong> Le calendrier officiel du groupe 2 impose un match de championnat en semaine, le Mardi 12 Mai contre le FC Cossonay. L'adaptation de l'Ondulation de Roca est obligatoire : L'intense séance de "Force/Contraste" du mardi est annihilée et remplacée par la charge physiologique énorme du match. Le Jeudi de l'Ascension (14 Mai) devient un jour sacré de Récupération Totale sans terrain.
+        </div>
+
+        <h2 class="section-title">MATRICE OPÉRATIONNELLE DU 2ND TOUR</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:5%; background: var(--venoge-navy); color:var(--venoge-gold); text-align: center;">SEM.</th>
+                        <th style="width:23%;">MARDI<br><span style="font-size:0.7rem; font-family:'Montserrat'; font-weight:normal; letter-spacing:1px;">J-4 (FORCE / TENSION)</span></th>
+                        <th style="width:23%;">JEUDI<br><span style="font-size:0.7rem; font-family:'Montserrat'; font-weight:normal; letter-spacing:1px;">J-2 (ENDURANCE / OPT.)</span></th>
+                        <th style="width:23%;">VENDREDI<br><span style="font-size:0.7rem; font-family:'Montserrat'; font-weight:normal; letter-spacing:1px;">J-1 (VITESSE / ACTIV.)</span></th>
+                        <th style="width:26%; background: var(--venoge-gold); color:var(--venoge-navy);">SAMEDI<br><span style="font-size:0.7rem; font-family:'Montserrat'; font-weight:normal; letter-spacing:1px; color:var(--onyx);">COMPÉTITION OFFICIELLE</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-top: 3px solid var(--border-dim);">
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--venoge-gold);">S1</td>
+                        <td><strong>24.02 - Reprise Gazon</strong><br>Réactivation Aérobie douce.<br>Jeux réduits de reprise.</td>
+                        <td><strong>26.02 - Macro Tactique</strong><br>Repères Spatiaux Grand Jeu.<br>Introduction Modèle 2-3-5.</td>
+                        <td><strong>27.02 - Activation</strong><br>Vitesse Neurale.<br>Stratégie CPA Offensifs.</td>
+                        <td style="border-left: 2px solid var(--venoge-gold);"><strong>28.02 - MATCH PRÉPA</strong><br><span style="color:var(--text-primary); font-weight: bold;">vs AF Luc-Dorigny</span><br>Lieu: Dorigny (17:00)</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--venoge-gold);">S2</td>
+                        <td><strong>03.03 - Pliométrie & Duels</strong><br>Micro-Tactique (1v1, 2v2).<br>Haute intensité musculaire.</td>
+                        <td><strong>05.03 - Endurance Spé.</strong><br>Puissance Aérobie intégrée.<br>Répétitions grand volume.</td>
+                        <td><strong>06.03 - Fraîcheur</strong><br>Vivacité et jeux de réaction.<br>Finition pure devant le but.</td>
+                        <td style="border-left: 2px solid var(--venoge-gold); background: rgba(255,255,255,0.02);"><strong>07.03 - REPOS / INTERNE</strong><br>Match Interne Contrôlé.<br>Fin cycle microcycle 2.</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--venoge-gold);">S3</td>
+                        <td><strong>10.03 - Force Contraste</strong><br>Lourd -> Vitesse -> Technique.<br>Combats en espace réduit.</td>
+                        <td><strong>12.03 - Sortie de Balle</strong><br>Jeu de Position strict.<br>Gérer la pression du pressing.</td>
+                        <td><strong>13.03 - CPA Défensifs</strong><br>Répétitions Corner/CF.<br>Mise en place (Shadow Play).</td>
+                        <td style="border-left: 2px solid var(--venoge-gold);"><strong>14.03 - MATCH PRÉPA</strong><br><span style="color:var(--text-primary); font-weight: bold;">vs Sport Lausanne Benfica</span><br>Lieu: Penthalaz (14:00)</td>
+                    </tr>
+
+                    <tr style="border-top: 3px solid var(--accent-red);">
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S4</td>
+                        <td><strong>17.03 - Tension Maximale</strong><br>Agressivité dans le Duel.<br>Transition : Perte Sale.</td>
+                        <td><strong>19.03 - Collectif 11v11</strong><br>Derniers réglages Plan de jeu global d'ouverture de saison.</td>
+                        <td><strong>20.03 - Activation</strong><br>Temps de réaction.<br>Légèreté musculaire.</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>21.03 - CHAMPIONNAT (J1)</strong><br><span style="color:var(--text-primary); font-weight: bold;">vs FC Bavois</span><br>Lieu: Extérieur (16:00)</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S5</td>
+                        <td><strong>24.03 - Force & Sprints</strong><br>Travail Ischiatiques.<br>Jeux de possession intense.</td>
+                        <td><strong>26.03 - Optimisation Tact.</strong><br>Corrections Match 1.<br>Animation défensive 4-1-4-1.</td>
+                        <td><strong>27.03 - Fraîcheur</strong><br>Réveil neural.<br>Finition sur centres.</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>28.03 - CHAMPIONNAT (J2)</strong><br><span style="color:var(--text-primary); font-weight: bold;">Adversaire & Lieu à déf.</span><br>Match de calendrier officiel.</td>
+                    </tr>
+
+                    <tr style="border-top: 3px solid var(--border-dim); opacity: 0.7;">
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--text-secondary);">S6</td>
+                        <td><strong>31.03 - Filière Lactique</strong><br>Résistance à l'effort.<br>Circuit force/duel intégré.</td>
+                        <td><strong>02.04 - Maintien Volume</strong><br>Endurance Spécifique.<br>Dernière charge avant Pâques.</td>
+                        <td><strong>03.04 - VENDREDI SAINT</strong><br><span style="color:var(--accent-red);">FÉRIÉ OFFICIEL</span><br>Repos Général.</td>
+                        <td><strong>04.04 - WEEKEND PÂQUES</strong><br>Pas de Compétition Officielle.<br>Début des Relâches.</td>
+                    </tr>
+                    <tr style="opacity: 0.5;">
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--text-secondary);">S7</td>
+                        <td><strong>07.04 - VACANCES</strong><br>Prog. Cardio Individuel n°1.</td>
+                        <td><strong>09.04 - VACANCES</strong><br>Prog. Cardio Individuel n°2.</td>
+                        <td><strong>10.04 - VACANCES</strong><br>Repos Total.</td>
+                        <td><strong>11.04 - FIN VACANCES</strong><br>Repos Total.</td>
+                    </tr>
+
+                    <tr style="border-top: 3px solid var(--border-dim);">
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--venoge-gold);">S8</td>
+                        <td><strong>14.04 - Reprise (Adaptée)</strong><br>Réathlétisation Douce.<br>Prévention blessures accrue.</td>
+                        <td><strong>16.04 - Jeu de Position</strong><br>Retour aux repères tactiques du grand espace 11v11.</td>
+                        <td><strong>17.04 - Mise en Place</strong><br>Vitesse sans charge lourde.<br>Shadow Tactique (11v0).</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>18.04 - CHAMPIONNAT (J3)</strong><br><span style="color:var(--text-primary); font-weight: bold;">Adversaire & Lieu à déf.</span><br>Reprise de la compétition.</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S9</td>
+                        <td><strong>21.04 - Force & Agressivité</strong><br>Gros focus Duels (Gagner l'Espace d'Intervention).</td>
+                        <td><strong>23.04 - Endurance</strong><br>Match d'Efficacité (9v9).<br>Gestion Largeur/Profondeur.</td>
+                        <td><strong>24.04 - Stratégie (H-1)</strong><br>CPA Offensifs/Défensifs.<br>Vivacité ludique.</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>25.04 - CHAMPIONNAT (J4)</strong><br><span style="color:var(--text-primary); font-weight: bold;">vs Racing Club Lausanne</span><br>Lieu: Stade de la Tuilière</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S10</td>
+                        <td><strong>28.04 - Force Explosive</strong><br>Méthode par Contraste.<br>Sprints orientés pressing.</td>
+                        <td><strong>30.04 - Transitions</strong><br>Gegenpressing sur perte sale.<br>Travail 5 Sec. de Fureur.</td>
+                        <td><strong>01.05 - Activation</strong><br>Vitesse cognitive (Réaction à signaux visuels).</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>02.05 - CHAMPIONNAT (J5)</strong><br><span style="color:var(--text-primary); font-weight: bold;">vs FC Etoile-Broye</span><br>Lieu: Penthalaz (14:00)</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S11</td>
+                        <td><strong>05.05 - Pic d'Intensité</strong><br>Espaces très réduits.<br>Volume d'appuis maximum.</td>
+                        <td><strong>07.05 - Plan de Match</strong><br>Tactique collective et sortie de balle vs bloc bas.</td>
+                        <td><strong>08.05 - Détails (H-1)</strong><br>Finition "Zone 14" et frappes ciblées de précision.</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>09.05 - CHAMPIONNAT (J6)</strong><br><span style="color:var(--text-primary); font-weight: bold;">vs FC Champagne Sp.</span><br>Lieu: Extérieur (14:30)</td>
+                    </tr>
+
+                    <tr style="border-top: 3px solid var(--accent-gold);">
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-gold);">S12</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.15);"><strong>12.05 - CHAMPIONNAT (J7)</strong><br><span style="color:var(--text-primary); font-weight: bold;">vs FC Cossonay</span><br>Lieu: Penthalaz (19:30)</td>
+                        <td style="color: var(--text-secondary);"><strong>14.05 - ASCENSION</strong><br><span style="color:var(--accent-gold);">FÉRIÉ OFFICIEL</span><br>Récupération Post-Match.</td>
+                        <td style="color: var(--text-secondary);"><strong>15.05 - PONT ASCENSION</strong><br>Férié / Relâche totale (Prévention surcharge).</td>
+                        <td><strong>16.05 - REPOS</strong><br>Fin de microcycle spécial Semaine Anglaise.</td>
+                    </tr>
+
+                    <tr style="border-top: 3px solid var(--border-dim);">
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S13</td>
+                        <td><strong>19.05 - Cycle Pliométrie</strong><br>Sauts et atterrissages purs.<br>Réactivation de la force.</td>
+                        <td><strong>21.05 - Optimisation</strong><br>Match d'Efficacité (9v9).<br>Tactique Globale.</td>
+                        <td><strong>22.05 - Vitesse</strong><br>CPA & Fraîcheur.</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>23.05 - CHAMPIONNAT (J8)</strong><br><span style="color:var(--text-primary); font-weight: bold;">Adversaire & Lieu à déf.</span><br>Sprint final.</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S14</td>
+                        <td><strong>26.05 - Tension Maximale</strong><br><em>(Note: Lundi 25 Pentecôte)</em><br>Duels et Combats rapprochés.</td>
+                        <td><strong>28.05 - Grand Espace</strong><br>Déploiement du bloc haut.<br>Travail Ligne 45m.</td>
+                        <td><strong>29.05 - Finition</strong><br>Exercices de frappes en course et combinaisons.</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>30.05 - CHAMPIONNAT (J9)</strong><br><span style="color:var(--text-primary); font-weight: bold;">Adversaire & Lieu à déf.</span><br>Sprint final.</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S15</td>
+                        <td><strong>02.06 - Force de Maintien</strong><br>Léger recul de la charge lourde au profit de la technique.</td>
+                        <td><strong>04.06 - Jeu de Position</strong><br>Circuits de passes de conservation ("Poursuivre l'ombre").</td>
+                        <td><strong>05.06 - Fraîcheur</strong><br>Jeux d'activation neurale ludiques. Stratégie fine.</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>06.06 - CHAMPIONNAT (J10)</strong><br><span style="color:var(--text-primary); font-weight: bold;">Adversaire & Lieu à déf.</span><br>Sprint final.</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--accent-red);">S16</td>
+                        <td><strong>09.06 - Volume Réduit</strong><br>Tension forte mais courte durée de séance (80m max).</td>
+                        <td><strong>11.06 - Stratégie de fin</strong><br>Travail des scénarios (menés au score / devoir tenir le score).</td>
+                        <td><strong>12.06 - Vitesse</strong><br>Récréatif & Mental. Focus sur l'état d'esprit (Hippocampe).</td>
+                        <td style="border-left: 4px solid var(--accent-red); background: rgba(230, 57, 70, 0.05);"><strong>13.06 - CHAMPIONNAT (J11)</strong><br><span style="color:var(--text-primary); font-weight: bold;">Adversaire & Lieu à déf.</span><br>Sprint final.</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--venoge-gold);">S17</td>
+                        <td><strong>16.06 - Force Ludique</strong><br>Tournoi interne 3v3 sous haute intensité mais fun.</td>
+                        <td><strong>18.06 - Ultimes Réglages</strong><br>Mise en place de Gala.</td>
+                        <td><strong>19.06 - Activation Finale</strong><br>Légèreté totale. Confidence et cohésion de groupe.</td>
+                        <td style="border-left: 4px solid var(--venoge-gold); background: rgba(212, 175, 55, 0.1);"><strong>20.06 - FINALE CHAMP. (J12)</strong><br><span style="color:var(--venoge-gold); font-weight: bold;">Match de Clôture</span><br>Fin du cycle compétitif.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer-strip">PAGE 13 // PLANIFICATION PRINTEMPS 2026</div>
+    </section>
+
+</div>
+
+</body>
+</html>
